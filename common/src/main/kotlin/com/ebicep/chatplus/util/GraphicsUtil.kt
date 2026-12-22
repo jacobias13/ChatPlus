@@ -1,11 +1,10 @@
 package com.ebicep.chatplus.util
 
 import com.ebicep.chatplus.mixin.IMixinGuiGraphics
-import com.mojang.renderpearl.api.pipeline.RenderPipeline
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.Font
 import net.minecraft.client.gui.GuiGraphicsExtractor
-import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.locale.Language
 import net.minecraft.network.chat.FormattedText
 import net.minecraft.resources.Identifier
@@ -73,10 +72,10 @@ object GraphicsUtil {
     }
 
     fun GuiGraphicsExtractor.fill0(i: Float, j: Float, k: Float, l: Float, m: Int) {
-        this.fill(RenderPipelines.GUI, i.toInt(), j.toInt(), k.toInt(), l.toInt(), m)
+        this.fill(GuiPipeline.GUI, i.toInt(), j.toInt(), k.toInt(), l.toInt(), m)
     }
 
-//    fun GuiGraphicsExtractor.fill0(renderPipeline: RenderPipeline, i: Float, j: Float, k: Float, l: Float, m: Int, n: Int) {
+//    fun GuiGraphicsExtractor.fill0(guiPipeline: GuiPipeline, i: Float, j: Float, k: Float, l: Float, m: Int, n: Int) {
 //        var o: Float
 //        var i = i
 //        var j = j
@@ -95,7 +94,7 @@ object GraphicsUtil {
 //
 //        this.guiRenderState.submitGuiElement(
 //            ColoredRectangleRenderState(
-//                renderPipeline,
+//                guiPipeline,
 //                textureSetup,
 //                Matrix3x2f(this.pose),
 //                i,
@@ -236,7 +235,7 @@ object GraphicsUtil {
     }
 
     fun GuiGraphicsExtractor.blit0(
-        renderPipeline: RenderPipeline,
+        guiPipeline: GuiPipeline,
         resourceLocation: Identifier,
         i: Float, // starting x-coordinate for the blit.
         j: Float, // starting y-coordinate for the blit.
@@ -251,7 +250,7 @@ object GraphicsUtil {
         q: Int, // color to be applied to the vertices.
     ) {
         innerBlit0(
-            renderPipeline,
+            guiPipeline,
             resourceLocation,
             i,
             i + k,
@@ -266,7 +265,7 @@ object GraphicsUtil {
     }
 
     private fun GuiGraphicsExtractor.innerBlit0(
-        renderPipeline: RenderPipeline,
+        guiPipeline: GuiPipeline,
         resourceLocation: Identifier,
         i: Float, // starting x-coordinate for the blit.
         j: Float, // ending x-coordinate for the blit.
@@ -279,7 +278,7 @@ object GraphicsUtil {
         n: Int, // color to be applied to the vertices.
     ) {
         this as IMixinGuiGraphics
-        this.callInnerBlit(renderPipeline, resourceLocation, i.toInt(), j.toInt(), k.toInt(), l.toInt(), f, g, h, m, n)
+        this.callInnerBlit(guiPipeline, resourceLocation, i.toInt(), j.toInt(), k.toInt(), l.toInt(), f, g, h, m, n)
     }
 
     fun GuiGraphicsExtractor.drawImage(resources: Resources) {
@@ -292,7 +291,7 @@ object GraphicsUtil {
 
     fun GuiGraphicsExtractor.drawImage(resourceLocation: Identifier, width: Float, height: Float) {
         this.innerBlit0(
-            RenderPipelines.GUI_TEXTURED,
+            GuiPipeline.TEXTURED,
             resourceLocation,
             0f,
             width,
@@ -325,7 +324,7 @@ object GraphicsUtil {
             val m = 8 + (if (renderUpsideDown) 8 else 0)
             val n = 8 * (if (renderUpsideDown) -1 else 1)
             guiGraphics.blit0(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 resourceLocation,
                 i,
                 j,
@@ -348,7 +347,7 @@ object GraphicsUtil {
             val m = 8 + (if (bl) 8 else 0)
             val n = 8 * (if (bl) -1 else 1)
             guiGraphics.blit0(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 resourceLocation,
                 i,
                 j,

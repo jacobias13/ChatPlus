@@ -164,7 +164,7 @@ class TranslateSpeakTextBarElement(private val chatPlusScreen: ChatScreen) : Tex
             return
         }
         selectorLanguageSearch.y = selectorStartY
-        selectorLanguageSearch.extractRenderState(guiGraphics, currentX, currentY, partialTick)
+        selectorLanguageSearch.extractRenderState(guiGraphics)
         val poseStack = guiGraphics.pose()
         val bottom = selectorRenderBottom
         var y = if (bottom) selectorStartY - 10 else selectorStartY + EDIT_BOX_HEIGHT

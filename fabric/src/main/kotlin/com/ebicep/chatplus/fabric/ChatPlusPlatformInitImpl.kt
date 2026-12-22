@@ -14,6 +14,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements
+import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.resources.Identifier
@@ -90,8 +91,8 @@ class ChatPlusPlatformInitImpl : PlatformServicesProvider {
         }
         hudHooked = true
         // Fabric HUD layers require unique identifiers, so use one element and fan out to listeners.
-        val hudElement: HudElement = HudElement { graphics, deltaTracker ->
-            val tickDelta = deltaTracker.gameTimeDeltaTicks
+        val hudElement: HudElement = HudElement { graphics ->
+            val tickDelta = Minecraft.getInstance().deltaTracker.gameTimeDeltaTicks
             hudListeners.forEach { it(graphics, tickDelta) }
         }
         HudElementRegistry.attachElementBefore(

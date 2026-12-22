@@ -312,11 +312,11 @@ public abstract class MixinChatScreen extends Screen implements IMixinChatScreen
     }
 
     @Inject(method = "extractRenderState", at = @At("HEAD"))
-    private void renderHead(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
+    private void renderHead(GuiGraphicsExtractor guiGraphics, CallbackInfo ci) {
         if (!Config.INSTANCE.getValues().getEnabled()) {
             return;
         }
-        ChatPlusScreenAdapter.INSTANCE.handleRenderHead(thisScreen(), guiGraphics, mouseX, mouseY, partialTick);
+        ChatPlusScreenAdapter.INSTANCE.handleRenderHead(thisScreen(), guiGraphics, guiGraphics.mouseX(), guiGraphics.mouseY(), guiGraphics.partialTicks());
     }
 
     @ModifyArg(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;fill(IIIII)V"), index = 0)
@@ -372,11 +372,11 @@ public abstract class MixinChatScreen extends Screen implements IMixinChatScreen
     }
 
     @Inject(method = "extractRenderState", at = @At("TAIL"))
-    private void renderTail(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
+    private void renderTail(GuiGraphicsExtractor guiGraphics, CallbackInfo ci) {
         if (!Config.INSTANCE.getValues().getEnabled()) {
             return;
         }
-        ChatPlusScreenAdapter.INSTANCE.handleRenderTail(thisScreen(), guiGraphics, mouseX, mouseY, partialTick);
+        ChatPlusScreenAdapter.INSTANCE.handleRenderTail(thisScreen(), guiGraphics, guiGraphics.mouseX(), guiGraphics.mouseY(), guiGraphics.partialTicks());
     }
 
     @Inject(method = "handleChatInput", at = @At("HEAD"), cancellable = true)

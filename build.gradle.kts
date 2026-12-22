@@ -8,15 +8,15 @@ buildscript {
     repositories { mavenCentral() }
 
     dependencies {
-        classpath(kotlin("gradle-plugin", version = "2.3.+"))
-        classpath(kotlin("serialization", version = "2.3.+"))
+        classpath(kotlin("gradle-plugin", version = "2.5.0"))
+        classpath(kotlin("serialization", version = "2.5.0"))
     }
 }
 
 plugins {
     java
-    kotlin("jvm") version "2.3.+"
-    kotlin("plugin.serialization") version "2.3.+" apply false
+    kotlin("jvm") version "2.5.0"
+    kotlin("plugin.serialization") version "2.5.0" apply false
     id("com.gradleup.shadow") version "9.4.2" apply false
     id("net.fabricmc.fabric-loom") version(providers.gradleProperty("fabric_loom_version")) apply false
     id("net.neoforged.moddev") version(providers.gradleProperty("moddevgradle_version")) apply false
