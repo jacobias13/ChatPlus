@@ -7,6 +7,7 @@ import com.ebicep.chatplus.events.EventBus
 import com.ebicep.chatplus.features.chattabs.AddNewMessageEvent
 import com.ebicep.chatplus.util.ComponentUtil
 import com.ebicep.chatplus.util.ComponentUtil.literalIgnored
+import com.ebicep.chatplus.util.ComponentUtil.toFlatList
 import com.ebicep.chatplus.util.KotlinUtil.containsReference
 import kotlinx.serialization.Serializable
 import net.minecraft.network.chat.Component
@@ -48,7 +49,7 @@ object TimestampMessages {
             TimestampModeType.HOVER -> {
                 val timestampedHoverComponents = HashSet<Any>()
                 component.toFlatList().forEach {
-                    val flatComponent = it as MutableComponent
+                    val flatComponent = it
                     val hoverEvent = flatComponent.style.hoverEvent
                     if (hoverEvent == null) {
                         flatComponent.withStyle {

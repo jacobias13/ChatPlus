@@ -139,8 +139,8 @@ class Editor(
         gridlayout.visitWidgets(Consumer { guiEventListener: AbstractWidget -> this.addRenderableWidget(guiEventListener) })
     }
 
-    override fun extractRenderState(guiGraphics: GuiGraphicsExtractor, i: Int, j: Int, f: Float) {
-        super.extractRenderState(guiGraphics, i, j, f)
+    override fun extractRenderState(guiGraphics: GuiGraphicsExtractor) {
+        super.extractRenderState(guiGraphics)
         guiGraphics.nextStratum()
         val poseStack = guiGraphics.pose()
         poseStack.createPose {

@@ -39,15 +39,15 @@ public class MixinChatComponent {
     @Shadow
     Minecraft minecraft;
 
-    @Inject(method = "Lnet/minecraft/client/gui/components/ChatComponent;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;IIILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V", at = @At("HEAD"), cancellable = true)
-    public void render(GuiGraphicsExtractor graphics, Font font, int ticks, int mouseX, int mouseY, ChatComponent.DisplayMode displayMode, boolean changeCursorOnInsertions, CallbackInfo ci) {
+    @Inject(method = "Lnet/minecraft/client/gui/components/ChatComponent;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;ILnet/minecraft/client/gui/components/ChatComponent$DisplayMode;Z)V", at = @At("HEAD"), cancellable = true)
+    public void render(GuiGraphicsExtractor graphics, Font font, int ticks, ChatComponent.DisplayMode displayMode, boolean changeCursorOnInsertions, CallbackInfo ci) {
         if (!ChatPlus.INSTANCE.isEnabled() || (Config.INSTANCE.getValues().getShowVanillaWhenUnfocused() && !ChatManager.INSTANCE.isChatFocused())) {
             return;
         }
         graphics.pose().pushMatrix();
         ProfilerFiller profilerFiller = Profiler.get();
         profilerFiller.push("chatplus");
-        ChatWindowsManager.INSTANCE.renderAll(graphics, font, ticks, mouseX, mouseY, displayMode, changeCursorOnInsertions);
+        ChatWindowsManager.INSTANCE.renderAll(graphics, font, ticks, graphics.mouseX(), graphics.mouseY(), displayMode, changeCursorOnInsertions);
         profilerFiller.pop();
         graphics.pose().popMatrix();
         ci.cancel();

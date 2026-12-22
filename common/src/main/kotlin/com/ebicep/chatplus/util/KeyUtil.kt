@@ -4,25 +4,25 @@ import com.ebicep.chatplus.hud.ChatScreenInputEvent
 import com.ebicep.chatplus.hud.ChatScreenKeyPressedEvent
 import com.ebicep.chatplus.hud.ChatScreenMouseClickedEvent
 import com.mojang.blaze3d.platform.InputConstants
-import net.minecraft.client.Minecraft
 import net.minecraft.network.chat.Component
+import org.lwjgl.sdl.SDLMouse
+import java.nio.FloatBuffer
 
 object KeyUtil {
 
     fun InputConstants.Key.isDown(): Boolean {
         if (value == -1) return false
-        val minecraft = Minecraft.getInstance()
         return if (isMouseButton(value)) {
-            val mouseHandler = minecraft.mouseHandler
-            when (value) {
-                InputConstants.MOUSE_BUTTON_LEFT -> mouseHandler.isLeftPressed
-                InputConstants.MOUSE_BUTTON_RIGHT -> mouseHandler.isRightPressed
-                InputConstants.MOUSE_BUTTON_MIDDLE -> mouseHandler.isMiddlePressed
-                else -> InputConstants.isKeyDown(value)
-            }
+            isMouseButtonDown(value)
         } else {
             InputConstants.isKeyDown(value)
         }
+    }
+
+    // MouseHandler no longer tracks which buttons are held, so ask SDL. Buttons are 1-based bits in the returned mask.
+    private fun isMouseButtonDown(button: Int): Boolean {
+        val pressedButtons = SDLMouse.SDL_GetMouseState(null as FloatBuffer?, null as FloatBuffer?)
+        return pressedButtons and (1 shl (button - 1)) != 0
     }
 
     fun InputConstants.Key.isDown(event: ChatScreenInputEvent): Boolean {

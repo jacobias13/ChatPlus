@@ -21,7 +21,8 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import net.minecraft.ChatFormatting
 import net.minecraft.client.Minecraft
-import net.minecraft.client.renderer.texture.DynamicTexture
+import net.minecraft.client.renderer.texture.ExternalTextureProvider
+import net.minecraft.client.renderer.texture.TextureResources
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.HoverEvent
 import net.minecraft.resources.Identifier
@@ -387,7 +388,7 @@ object MessageImagePreview {
             nativeImage.use { image ->
                 val resourceLocation = Identifier.tryBuild(MOD_ID, "${prefix}_${System.currentTimeMillis()}") ?: throw IllegalArgumentException("Invalid Identifier")
                 val chatPlusTexture = ChatPlusTexture(image)
-                Minecraft.getInstance().textureManager.register(resourceLocation, chatPlusTexture)
+                Minecraft.getInstance().textureManager.registerProvider(resourceLocation, ExternalTextureProvider(chatPlusTexture.resources))
                 onResource(resourceLocation, chatPlusTexture)
 
                 afterLoad(urlString)
@@ -404,7 +405,9 @@ object MessageImagePreview {
         var maxFrames: Int = 1,
     )
 
-    class ChatPlusTexture(val nativeImage: NativeImage) : DynamicTexture({ "ChatPlusMessageImagePreview${System.currentTimeMillis()}" }, nativeImage)
+    class ChatPlusTexture(val nativeImage: NativeImage) {
+        val resources: TextureResources = TextureResources.from2dImage({ "ChatPlusMessageImagePreview${System.currentTimeMillis()}" }, nativeImage)
+    }
 
     @Serializable
     data class MessageImagePreviewSettings(

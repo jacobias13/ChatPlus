@@ -38,7 +38,7 @@ import net.minecraft.ChatFormatting
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.network.chat.Component
-import net.minecraft.util.Mth
+import com.ebicep.chatplus.util.MathUtil
 import org.joml.Matrix3x2fStack
 import java.awt.Color
 import kotlin.math.abs
@@ -338,7 +338,7 @@ object MovableChat {
                 } else {
                     Minecraft.getInstance().window.guiScaledWidth - renderer.getUpdatedX().toDouble()
                 }
-                val newWidth: Double = Mth.clamp(newWidthRaw, MIN_WIDTH.toDouble(), maxWidth)
+                val newWidth: Double = MathUtil.clamp(newWidthRaw, MIN_WIDTH.toDouble(), maxWidth)
                 val width = newWidth.roundToInt()
                 renderer.width = width
                 // After changing width, re-anchor x so the left edge stays fixed.
@@ -354,7 +354,7 @@ object MovableChat {
                 } else {
                     renderer.getMaxHeightScaled(HeightType.RAW).toDouble()
                 }
-                val newHeight: Double = Mth.clamp(
+                val newHeight: Double = MathUtil.clamp(
                     newHeightRaw,
                     renderer.getMinHeight().toDouble(),
                     maxHeight
@@ -373,7 +373,7 @@ object MovableChat {
                 renderer.x = if (allowOutside) {
                     newX
                 } else {
-                    Mth.clamp(
+                    MathUtil.clamp(
                         newX,
                         0,
                         Minecraft.getInstance().window.guiScaledWidth - renderer.getUpdatedWidthValue()
@@ -384,7 +384,7 @@ object MovableChat {
                 } else {
                     val minYScaled = renderer.getMinYScaled()
                     val maxYScaled = renderer.getMaxYScaled()
-                    Mth.clamp(newYRaw, minYScaled, maxYScaled)
+                    MathUtil.clamp(newYRaw, minYScaled, maxYScaled)
                 }
                 renderer.y = newY
             }
@@ -436,7 +436,7 @@ object MovableChat {
             // input box
             val inputBoxSettings = Config.values.inputBoxSettings
             if (movingInputBoxWidth) {
-                inputBoxSettings.width = Mth.clamp(
+                inputBoxSettings.width = MathUtil.clamp(
                     (mouseX + xDisplacement) - inputBoxSettings.startX,
                     MIN_WIDTH_INPUT_BOX,
                     Minecraft.getInstance().window.guiScaledWidth - inputBoxSettings.startX.toDouble()
@@ -446,13 +446,13 @@ object MovableChat {
             }
             if (movingInputBoxPosition) {
                 val maxX = Minecraft.getInstance().window.guiScaledWidth - inputBoxSettings.getCalculatedWidth()
-                inputBoxSettings.startX = Mth.clamp(
+                inputBoxSettings.startX = MathUtil.clamp(
                     (mouseX - xDisplacement).roundToInt(),
                     2,
                     maxX
                 )
                 val maxY = Minecraft.getInstance().window.guiScaledHeight - PADDED_INPUT_BOX_HEIGHT
-                inputBoxSettings.startY = Mth.clamp(
+                inputBoxSettings.startY = MathUtil.clamp(
                     (mouseY - yDisplacement).roundToInt(),
                     INPUT_BOX_PADDING,
                     maxY
@@ -804,7 +804,7 @@ object MovableChat {
             Config.values.chatWindows.remove(chatWindow)
         } else {
             chatWindow.tabSettings.selectedTabIndex = max(0, chatWindow.tabSettings.selectedTabIndex - 1)
-            chatWindow.tabSettings.startRenderTabIndex = Mth.clamp(chatWindow.tabSettings.startRenderTabIndex, 0, chatWindow.tabSettings.tabs.size - 1)
+            chatWindow.tabSettings.startRenderTabIndex = MathUtil.clamp(chatWindow.tabSettings.startRenderTabIndex, 0, chatWindow.tabSettings.tabs.size - 1)
             chatWindow.tabSettings.resetSortedChatTabs()
         }
         EventBus.post(MovableChatRemoveTabFromWindowEvent(selectedTab, chatWindow, emptyWindow))

@@ -12,7 +12,7 @@ import com.ebicep.chatplus.util.KotlinUtil.brighter2
 import kotlinx.serialization.Serializable
 import net.minecraft.client.multiplayer.chat.GuiMessage
 import net.minecraft.network.chat.Component
-import net.minecraft.util.Mth
+import com.ebicep.chatplus.util.MathUtil
 import java.awt.Color
 import kotlin.math.pow
 
@@ -52,10 +52,10 @@ object HoverHighlight {
                     var color = Color(it.backgroundColor, true)
                     val div = 17
                     color = Color(
-                        Mth.clamp((color.red + (255.0 - color.red).pow(1.4) / div).toInt(), 0, 255),
-                        Mth.clamp((color.green + (255.0 - color.green).pow(1.4) / div).toInt(), 0, 255),
-                        Mth.clamp((color.blue + (255.0 - color.blue).pow(1.4) / div).toInt(), 0, 255),
-                        Mth.clamp((color.alpha + (255.0 - color.alpha).pow(1.4) / 13).toInt(), 0, 255)
+                        MathUtil.clamp((color.red + (255.0 - color.red).pow(1.4) / div).toInt(), 0, 255),
+                        MathUtil.clamp((color.green + (255.0 - color.green).pow(1.4) / div).toInt(), 0, 255),
+                        MathUtil.clamp((color.blue + (255.0 - color.blue).pow(1.4) / div).toInt(), 0, 255),
+                        MathUtil.clamp((color.alpha + (255.0 - color.alpha).pow(1.4) / 13).toInt(), 0, 255)
                     ).brighter2()
                     it.backgroundColor = color.rgb
                 }

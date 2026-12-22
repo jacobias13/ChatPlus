@@ -132,7 +132,7 @@ object TranslateMessage {
             )
             val mouseX = it.mouseX
             val mouseY = it.mouseY
-            inputTranslatePrefix!!.extractRenderState(guiGraphics, mouseX, mouseY, it.partialTick)
+            inputTranslatePrefix!!.extractRenderState(guiGraphics)
             if (
                 mouseX in startX until startX + TRANSLATE_PREFIX_INPUT_WIDTH &&
                 mouseY in startY until startY + EDIT_BOX_HEIGHT

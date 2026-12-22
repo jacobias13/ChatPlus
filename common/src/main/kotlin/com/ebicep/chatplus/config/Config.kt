@@ -29,7 +29,7 @@ import com.mojang.blaze3d.platform.InputConstants
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.UseSerializers
 import kotlinx.serialization.json.Json
-import net.minecraft.util.Mth
+import com.ebicep.chatplus.util.MathUtil
 import java.awt.Color
 import java.io.File
 import kotlin.math.max
@@ -137,8 +137,8 @@ object Config {
     }
 
     private fun correctValues() {
-        values.maxCommandSuggestions = Mth.clamp(values.maxCommandSuggestions, 10, 30)
-        values.messageDisplayTimeTicks = Mth.clamp(values.messageDisplayTimeTicks, 20, 6000)
+        values.maxCommandSuggestions = MathUtil.clamp(values.maxCommandSuggestions, 10, 30)
+        values.messageDisplayTimeTicks = MathUtil.clamp(values.messageDisplayTimeTicks, 20, 6000)
         values.inputBoxSettings.maxInputBoxInputLength = max(1, values.inputBoxSettings.maxInputBoxInputLength)
         if (values.chatWindows.isEmpty()) {
             values.chatWindows.add(createDefaultWindow())
