@@ -608,9 +608,9 @@ class ChatTab {
 
         fun wrapComponents(component: FormattedText, maxWidth: Int, font: Font): List<Pair<FormattedCharSequence, String>> {
             val componentCollector = ComponentCollector()
-            component.visit({ style: Style, string: String ->
+            component.visitWithoutResult({ style: Style, string: String ->
                 componentCollector.append(FormattedText.of(stripColor(string)!!, style))
-                Optional.empty<Any?>()
+                Optional.empty()
             }, Style.EMPTY)
             val list: MutableList<Pair<FormattedCharSequence, String>> = Lists.newArrayList()
             val indent = Config.values.wrappedMessageLineIndent // todo fix wrapping issue
@@ -626,10 +626,10 @@ class ChatTab {
                         sequenceList.add(INDENT)
                     }
                     sequenceList.add(formattedCharSequence)
-                    list.add(Pair(FormattedCharSequence.composite(sequenceList), formattedText.string))
+                    list.add(Pair(FormattedCharSequence.composite(sequenceList), formattedText.getString(Component.STRING_SIZE_LIMIT)))
                 } else {
                     // note: removed new line indent
-                    list.add(Pair(formattedCharSequence, formattedText.string))
+                    list.add(Pair(formattedCharSequence, formattedText.getString(Component.STRING_SIZE_LIMIT)))
                 }
             }
             return if (list.isEmpty()) {

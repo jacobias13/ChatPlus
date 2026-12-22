@@ -72,7 +72,7 @@ object GraphicsUtil {
     }
 
     fun GuiGraphicsExtractor.fill0(i: Float, j: Float, k: Float, l: Float, m: Int) {
-        this.fill(GuiPipeline.GUI, i.toInt(), j.toInt(), k.toInt(), l.toInt(), m)
+        this.fill(GuiPipeline.DEFAULT, i.toInt(), j.toInt(), k.toInt(), l.toInt(), m)
     }
 
 //    fun GuiGraphicsExtractor.fill0(guiPipeline: GuiPipeline, i: Float, j: Float, k: Float, l: Float, m: Int, n: Int) {

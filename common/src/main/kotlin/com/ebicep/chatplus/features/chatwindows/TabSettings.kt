@@ -25,7 +25,7 @@ import kotlinx.serialization.Transient
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.network.chat.Component
-import net.minecraft.util.Mth
+import com.ebicep.chatplus.util.MathUtil
 import java.awt.Color
 import kotlin.math.roundToInt
 
@@ -54,7 +54,7 @@ class TabSettings {
             } else {
                 value
             }
-            selectedTabIndex = Mth.clamp(selectedTabIndex, 0, tabs.size - 1)
+            selectedTabIndex = MathUtil.clamp(selectedTabIndex, 0, tabs.size - 1)
             selectedTab.unreadCount = 0
             field.forEach { it.chatWindow = chatWindow }
             resetSortedChatTabs()
@@ -73,7 +73,7 @@ class TabSettings {
         if (tabs.isEmpty()) {
             tabs.add(createDefaultTab())
         }
-        selectedTabIndex = Mth.clamp(selectedTabIndex, 0, tabs.size - 1)
+        selectedTabIndex = MathUtil.clamp(selectedTabIndex, 0, tabs.size - 1)
 
         tabs.forEach {
             it.updateServerSettings()
@@ -128,7 +128,7 @@ class TabSettings {
             }
         }
         if (Config.values.moveToTabWhenCycling) {
-            switchToTab(tabs[Mth.clamp(selectedTabIndex + amount, 0, tabs.size - 1)])
+            switchToTab(tabs[MathUtil.clamp(selectedTabIndex + amount, 0, tabs.size - 1)])
         }
     }
 

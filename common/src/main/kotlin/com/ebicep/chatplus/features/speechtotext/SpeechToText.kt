@@ -87,7 +87,7 @@ object SpeechToText {
                 17,
                 (0xFF55FF55).toInt()
             )
-            guiGraphics.extractDeferredElements(mouseX, mouseY, partialTick)
+            guiGraphics.extractDeferredElements()
         }
     }
 

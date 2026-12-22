@@ -17,7 +17,7 @@ import com.ebicep.chatplus.platform.events.client.ClientRawInputEvent
 import com.ebicep.chatplus.util.KeyUtil.isLeftMouseButton
 import com.ebicep.chatplus.util.KeyUtil.isRightMouseButton
 import net.minecraft.client.Minecraft
-import net.minecraft.util.Mth
+import com.ebicep.chatplus.util.MathUtil
 
 
 const val CHAT_TAB_HEIGHT = 15
@@ -90,7 +90,7 @@ object ChatTabs {
             if (amountX == 0.0) {
                 return@register
             }
-            selectedWindow.tabSettings.scrollTab(Mth.clamp(amountX.toInt(), -1, 1))
+            selectedWindow.tabSettings.scrollTab(MathUtil.clamp(amountX.toInt(), -1, 1))
         }
         EventBus.register<ChatScreenMouseClickedEvent> {
             if (selectedWindow.tabSettings.hideTabs) {

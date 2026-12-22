@@ -7,7 +7,7 @@ import com.ebicep.chatplus.hud.ChatManager
 import com.ebicep.chatplus.util.KotlinUtil.reduceAlpha
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
-import net.minecraft.util.Mth
+import com.ebicep.chatplus.util.MathUtil
 import java.awt.Color
 
 @Serializable
@@ -35,10 +35,10 @@ class GeneralSettings {
 
     init {
         // correct values
-        scale = Mth.clamp(scale, 0f, 1f)
-        textOpacity = Mth.clamp(textOpacity, 0f, 1f)
-        unfocusedHeight = Mth.clamp(unfocusedHeight, 0f, 1f)
-        lineSpacing = Mth.clamp(lineSpacing, 0f, 1f)
+        scale = MathUtil.clamp(scale, 0f, 1f)
+        textOpacity = MathUtil.clamp(textOpacity, 0f, 1f)
+        unfocusedHeight = MathUtil.clamp(unfocusedHeight, 0f, 1f)
+        lineSpacing = MathUtil.clamp(lineSpacing, 0f, 1f)
     }
 
     fun clone(): GeneralSettings {

@@ -24,11 +24,11 @@ object ComponentUtil {
             return text
         }
 
-        override fun <T : Any> visit(arg: FormattedText.ContentConsumer<T>): Optional<T> {
+        override fun <T : Any> visitUnbounded(arg: FormattedText.ContentConsumer<T>): Optional<T> {
             return arg.accept(this.text)
         }
 
-        override fun <T : Any> visit(arg: FormattedText.StyledContentConsumer<T>, arg2: Style): Optional<T> {
+        override fun <T : Any> visitUnbounded(arg: FormattedText.StyledContentConsumer<T>, arg2: Style): Optional<T> {
             return arg.accept(arg2, this.text)
         }
 
@@ -94,13 +94,25 @@ object ComponentUtil {
 
     fun splitLines(component: MutableComponent, maxWidth: Int? = 175): List<Component> {
         val lines = mutableListOf<Component>()
-        component.visit({ _: Style, s: String ->
+        component.visitWithoutResult({ _: Style, s: String ->
             Minecraft.getInstance().font.splitter.splitLines(s, maxWidth ?: 175, Style.EMPTY, false) { style: Style, pos: Int, len: Int ->
                 lines.add(Component.literal(s.substring(pos, len)).withStyle(style))
             }
-            Optional.empty<Any?>()
+            Optional.empty()
         }, Style.EMPTY)
         return lines
+    }
+
+    /** Splits this component into one literal per styled run of text, like vanilla's `toFlatList` before 26.4. */
+    fun Component.toFlatList(): List<MutableComponent> {
+        val result = mutableListOf<MutableComponent>()
+        this.visitWithoutResult({ style: Style, contents: String ->
+            if (contents.isNotEmpty()) {
+                result.add(Component.literal(contents).withStyle(style))
+            }
+            Optional.empty()
+        }, Style.EMPTY)
+        return result
     }
 
     fun getWidthRange(

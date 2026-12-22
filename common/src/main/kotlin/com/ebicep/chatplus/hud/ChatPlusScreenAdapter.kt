@@ -15,7 +15,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.screens.ChatScreen
 import net.minecraft.client.input.KeyEvent
 import net.minecraft.client.input.MouseButtonEvent
-import net.minecraft.util.Mth
+import com.ebicep.chatplus.util.MathUtil
 
 object ChatPlusScreenAdapter {
 
@@ -75,7 +75,7 @@ object ChatPlusScreenAdapter {
             return true
         }
         val scrollAmount = if (values.invertedScrolling) -amountY else amountY
-        var delta = Mth.clamp(scrollAmount, -1.0, 1.0)
+        var delta = MathUtil.clamp(scrollAmount, -1.0, 1.0)
         if (InputConstants.isKeyDown(values.keyLargeScroll.value)) {
             delta *= 21.0
         } else if (!InputConstants.isKeyDown(values.keyFineScroll.value)) {
@@ -105,7 +105,7 @@ object ChatPlusScreenAdapter {
         chatScreen as IMixinChatScreen
         var i = chatScreen.historyPos + pMsgPos
         val j = sentMessages.size
-        i = Mth.clamp(i, 0, j)
+        i = MathUtil.clamp(i, 0, j)
         if (i != chatScreen.historyPos) {
             val input = chatScreen.input
             if (i == j) {
